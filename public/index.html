@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Unity Academy — Türkçe Unity & C# Öğren | Sıfırdan Oyun Geliştir</title>
+
+<!-- SEO Meta -->
+<meta name="description" content="Unity ve C# programlamayı Türkçe öğren. 20 interaktif ders, yapay zeka destekli kod editörü, anlık hata analizi. Sıfırdan oyun geliştirici ol.">
+<meta name="keywords" content="unity öğren, unity türkçe, c# öğren, oyun geliştirme, unity dersleri, game development, unity eğitim, c# tutorial türkçe, unity başlangıç">
+<meta name="author" content="Unity Academy TR">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#080c10">
+<link rel="canonical" href="https://unityacademy.tr/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://unityacademy.tr/">
+<meta property="og:title" content="Unity Academy — Türkçe Unity & C# Öğren">
+<meta property="og:description" content="20 interaktif ders, AI destekli kod editörü ile Unity ve C# öğren. Tamamen Türkçe, ücretsiz.">
+<meta property="og:image" content="https://unityacademy.tr/og-image.jpg">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Unity Academy TR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unity Academy — Türkçe Unity & C# Öğren">
+<meta name="twitter:description" content="20 interaktif ders, AI destekli kod editörü ile Unity ve C# öğren.">
+<meta name="twitter:image" content="https://unityacademy.tr/og-image.jpg">
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Unity & C# Oyun Geliştirme Kursu",
+  "description": "Türkçe Unity ve C# programlama kursu. 20 interaktif ders ile sıfırdan oyun geliştirici ol.",
+  "provider": {
+    "@type": "Organization",
+    "name": "Unity Academy TR",
+    "url": "https://unityacademy.tr"
+  },
+  "inLanguage": "tr",
+  "isAccessibleForFree": true,
+  "educationalLevel": "Beginner to Advanced",
+  "teaches": ["Unity", "C#", "Oyun Geliştirme", "Game Development"],
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online"
+  }
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Orbitron:wght@400;700;900&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080c10; --panel:#0d1117; --card:#111820; --border:#1e2d3d;
+  --border2:#2a3f55; --accent:#00d4ff; --accent2:#ff6b35; --accent3:#39ff14;
+  --purple:#bd93f9; --yellow:#f1fa8c; --red:#ff5555; --text:#cdd6f4;
+  --muted:#6272a4; --success:#50fa7b; --warning:#ffb86c;
+  --sidebar-w: 240px; --lesson-w: 320px; --ai-w: 300px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;display:flex;flex-direction:column;}
+
+/* ── TOP BAR ── */
+.topbar{
+  height:48px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;z-index:50;
+}
+.logo{font-family:'Orbitron',monospace;font-size:13px;font-weight:900;color:var(--accent);letter-spacing:3px;white-space:nowrap;}
+.logo span{color:var(--accent2);}
+.tab-bar{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab{padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.tab .dot{width:5px;height:5px;border-radius:50%;background:var(--accent3);flex-shrink:0;}
+.topbar-actions{display:flex;gap:6px;align-items:center;margin-left:auto;}
+.run-btn{background:var(--accent3);color:#000;border:none;padding:6px 14px;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:2px;cursor:pointer;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);transition:all .2s;white-space:nowrap;}
+.run-btn:hover{background:#50ff20;}
+.run-btn:disabled{background:var(--muted);cursor:not-allowed;}
+.hint-btn{background:transparent;color:var(--warning);border:1px solid var(--warning);padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:9px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.hint-btn:hover{background:var(--warning);color:#000;}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;padding:4px 8px;}
+
+/* ── PROGRESS ── */
+.progress-bar{height:2px;background:var(--border);flex-shrink:0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent3));transition:width .5s ease;}
+
+/* ── WORKSPACE ── */
+.workspace{display:flex;flex:1;overflow:hidden;position:relative;}
+
+/* ── LEFT SIDEBAR ── */
+.lesson-panel{
+  width:var(--sidebar-w);min-width:200px;background:var(--panel);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .3s;flex-shrink:0;
+}
+.panel-header{padding:10px 14px;border-bottom:1px solid var(--border);font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--accent);display:flex;align-items:center;justify-content:space-between;}
+.lesson-list{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+.lesson-group{padding:6px 0;}
+.lesson-group-title{padding:5px 14px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.lesson-item{padding:9px 14px;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-size:11px;line-height:1.3;}
+.lesson-item:hover{background:rgba(0,212,255,.05);color:var(--text);}
+.lesson-item.active{background:rgba(0,212,255,.08);border-left-color:var(--accent);color:var(--accent);}
+.lesson-item.done{color:var(--success);}
+.lesson-item.locked{color:var(--muted);opacity:.5;cursor:not-allowed;}
+.li-icon{font-size:12px;flex-shrink:0;}
+.li-title{flex:1;}
+.li-badge{font-family:'JetBrains Mono',monospace;font-size:7px;padding:2px 5px;border:1px solid var(--border2);color:var(--muted);white-space:nowrap;}
+.li-badge.easy{border-color:var(--success);color:var(--success);}
+.li-badge.medium{border-color:var(--warning);color:var(--warning);}
+.li-badge.hard{border-color:var(--red);color:var(--red);}
+
+/* ── EDITOR AREA ── */
+.editor-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.editor-top{flex:1;display:flex;overflow:hidden;}
+
+/* ── LESSON CONTENT ── */
+.lesson-content{
+  width:var(--lesson-w);min-width:260px;background:var(--card);
+  border-right:1px solid var(--border);overflow-y:auto;padding:20px 16px;
+  scrollbar-width:thin;scrollbar-color:var(--border2) transparent;flex-shrink:0;
+}
+.lc-badge{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--accent2);text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.lc-badge::before{content:'';width:12px;height:1px;background:var(--accent2);}
+.lc-title{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--text);margin-bottom:12px;line-height:1.3;}
+.lc-desc{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:16px;}
+.lc-concept{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);padding:12px;margin-bottom:12px;font-size:11px;line-height:1.8;color:var(--text);}
+.lc-concept.warning{border-left-color:var(--warning);}
+.lc-concept.success{border-left-color:var(--success);}
+.lc-concept.purple{border-left-color:var(--purple);}
+.lc-concept.red{border-left-color:var(--red);}
+.lc-concept-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;margin-bottom:6px;color:var(--accent);display:flex;align-items:center;gap:5px;}
+.lc-concept.warning .lc-concept-title{color:var(--warning);}
+.lc-concept.success .lc-concept-title{color:var(--success);}
+.lc-concept.purple .lc-concept-title{color:var(--purple);}
+.lc-concept.red .lc-concept-title{color:var(--red);}
+.lc-code-preview{background:var(--bg);border:1px solid var(--border);padding:12px;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.9;margin-bottom:12px;overflow-x:auto;position:relative;white-space:pre;}
+.lc-code-preview::before{content:'ÖRNEK KOD';position:absolute;top:5px;right:8px;font-size:7px;letter-spacing:2px;color:var(--border2);font-family:'JetBrains Mono',monospace;}
+.task-box{background:rgba(57,255,20,.05);border:1px solid rgba(57,255,20,.2);padding:12px;margin-bottom:12px;font-size:11px;line-height:1.8;}
+.task-box-title{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--accent3);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+
+/* ── CODE EDITOR ── */
+.code-editor-wrap{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg);}
+.editor-toolbar{background:var(--panel);border-bottom:1px solid var(--border);padding:5px 14px;display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);}
+.editor-filename{color:var(--accent);display:flex;align-items:center;gap:5px;}
+.editor-wrap{flex:1;display:flex;overflow:hidden;position:relative;}
+.line-numbers{padding:14px 0;background:var(--panel);border-right:1px solid var(--border);text-align:right;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--border2);user-select:none;min-width:44px;overflow:hidden;}
+.line-numbers span{display:block;padding:0 10px;}
+#codeEditor{flex:1;background:transparent;border:none;outline:none;resize:none;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:var(--text);padding:14px;caret-color:var(--accent3);tab-size:4;white-space:pre;overflow:auto;}
+
+/* ── OUTPUT ── */
+.output-panel{height:200px;min-height:100px;background:var(--panel);border-top:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+.output-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg);}
+.otab{padding:7px 14px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:5px;}
+.otab:hover{color:var(--text);}
+.otab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.otab .count{background:var(--red);color:#fff;font-size:8px;padding:1px 5px;border-radius:8px;min-width:16px;text-align:center;}
+.otab .count.green{background:var(--success);color:#000;}
+.output-content{flex:1;overflow-y:auto;padding:10px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.8;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+.output-line{margin-bottom:3px;display:flex;gap:8px;align-items:flex-start;}
+.output-line .ol-icon{flex-shrink:0;margin-top:2px;}
+.ol-log{color:var(--text);}
+.ol-error{color:var(--red);}
+.ol-warn{color:var(--warning);}
+.ol-success{color:var(--success);}
+.ol-info{color:var(--accent);}
+
+/* ── AI PANEL ── */
+.ai-panel{width:var(--ai-w);min-width:240px;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+.ai-header{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.ai-avatar{width:26px;height:26px;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.ai-name{font-family:'Orbitron',monospace;font-size:10px;color:var(--accent);letter-spacing:1px;}
+.ai-status{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--success);display:flex;align-items:center;gap:4px;}
+.ai-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--success);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.ai-messages{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+.ai-msg{padding:10px 12px;font-size:11px;line-height:1.8;border:1px solid var(--border);position:relative;}
+.ai-msg.system{background:rgba(0,212,255,.05);border-color:rgba(0,212,255,.2);}
+.ai-msg.error-explain{background:rgba(255,85,85,.06);border-color:rgba(255,85,85,.3);}
+.ai-msg.tip{background:rgba(189,147,249,.06);border-color:rgba(189,147,249,.3);}
+.ai-msg.success-msg{background:rgba(80,250,123,.06);border-color:rgba(80,250,123,.3);}
+.ai-msg-label{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;margin-bottom:5px;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+.system .ai-msg-label{color:var(--accent);}
+.error-explain .ai-msg-label{color:var(--red);}
+.tip .ai-msg-label{color:var(--purple);}
+.success-msg .ai-msg-label{color:var(--success);}
+.ai-msg code{background:var(--bg);padding:1px 4px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--yellow);border:1px solid var(--border);}
+.ai-loading{display:flex;align-items:center;gap:8px;padding:10px;color:var(--muted);font-size:11px;font-family:'JetBrains Mono',monospace;}
+.dots span{animation:dotblink 1.2s infinite;font-size:16px;line-height:1;color:var(--accent);}
+.dots span:nth-child(2){animation-delay:.2s;}
+.dots span:nth-child(3){animation-delay:.4s;}
+@keyframes dotblink{0%,100%{opacity:.2}50%{opacity:1}}
+.ai-input-area{border-top:1px solid var(--border);padding:8px;display:flex;gap:6px;}
+#aiInput{flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:10px;padding:7px 9px;outline:none;resize:none;height:34px;}
+#aiInput:focus{border-color:var(--accent);}
+.ai-send{background:var(--accent);color:var(--bg);border:none;padding:7px 12px;cursor:pointer;font-size:13px;transition:all .2s;flex-shrink:0;}
+.ai-send:hover{background:#00f0ff;}
+.ai-send:disabled{background:var(--muted);cursor:not-allowed;}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;}
+.overlay.show{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);padding:28px;max-width:420px;width:90%;}
+.modal h2{font-family:'Orbitron',monospace;font-size:15px;color:var(--accent);margin-bottom:10px;}
+.modal p{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:18px;}
+.modal-btn{background:var(--accent);color:var(--bg);border:none;padding:9px 22px;font-family:'Orbitron',monospace;font-size:10px;letter-spacing:2px;cursor:pointer;}
+
+/* ── NOTIF ── */
+.notif{position:fixed;bottom:16px;right:16px;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);padding:12px 16px;font-size:11px;max-width:280px;z-index:1000;animation:slideIn .3s ease;display:none;}
+.notif.error{border-left-color:var(--red);}
+.notif.success{border-left-color:var(--success);}
+.notif.warning{border-left-color:var(--warning);}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+
+/* ── MOBILE OVERLAY ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ══════════════════════════════
+   MOBILE RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 1100px) {
+  :root { --ai-w: 260px; --lesson-w: 280px; }
+}
+
+@media (max-width: 900px) {
+  :root { --ai-w: 0px; --lesson-w: 100%; }
+  .ai-panel { display: none; }
+  .lesson-content { width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: 260px; }
+  .editor-top { flex-direction: column; }
+  .code-editor-wrap { min-height: 200px; }
+  .output-panel { height: 160px; }
+}
+
+@media (max-width: 680px) {
+  .menu-btn { display: block; }
+  .tab-bar { display: none; }
+  .lesson-panel {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    z-index: 45; transform: translateX(-100%);
+    width: 260px !important;
+  }
+  .lesson-panel.open { transform: translateX(0); }
+  .sidebar-overlay.show { display: block; }
+  .lesson-content { max-height: 220px; }
+  .topbar { padding: 0 8px; gap: 6px; }
+  .logo { font-size: 11px; letter-spacing: 2px; }
+  .hint-btn { display: none; }
+  .run-btn { padding: 5px 10px; font-size: 8px; }
+  .output-panel { height: 140px; }
+  #codeEditor { font-size: 11px; padding: 10px; }
+}
+
+@media (max-width: 420px) {
+  .lc-title { font-size: 14px; }
+  .lc-code-preview { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menü">☰</button>
+  <a href="/" class="logo" style="text-decoration:none">UNITY<span>LAB</span></a>
+  <div class="tab-bar" id="tabBar">
+    <div class="tab active" onclick="switchTab(0)"><span class="dot"></span>PlayerController.cs</div>
+    <div class="tab" onclick="switchTab(1)">GameManager.cs</div>
+    <div class="tab" onclick="switchTab(2)">EnemyAI.cs</div>
+    <div class="tab" onclick="switchTab(3)">UIController.cs</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="hint-btn" onclick="requestHint()">💡 İpucu</button>
+    <button class="run-btn" id="runBtn" onclick="runCode()">▶ ÇALIŞTIR</button>
+  </div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:5%"></div></div>
+
+<div class="workspace">
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- LEFT: LESSONS -->
+  <nav class="lesson-panel" id="lessonPanel" aria-label="Ders listesi">
+    <div class="panel-header">
+      <span>DERSLER</span>
+      <span style="color:var(--muted);font-size:8px" id="progressText">0/20</span>
+    </div>
+    <div class="lesson-list" id="lessonList"></div>
+  </nav>
+
+  <!-- CENTER -->
+  <main class="editor-area">
+    <div class="editor-top">
+      <article class="lesson-content" id="lessonContent"></article>
+      <div class="code-editor-wrap">
+        <div class="editor-toolbar">
+          <span class="editor-filename" id="editorFilename">📄 PlayerController.cs</span>
+          <span style="margin-left:auto">Unity C# · UTF-8</span>
+        </div>
+        <div class="editor-wrap">
+          <div class="line-numbers" id="lineNumbers"></div>
+          <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Kod editörü"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="output-panel" role="log" aria-live="polite">
+      <div class="output-tabs">
+        <div class="otab active" onclick="switchOTab('console')">🖥 KONSOL <span class="count green" id="logCount">0</span></div>
+        <div class="otab" onclick="switchOTab('errors')">⚠ HATALAR <span class="count" id="errorCount">0</span></div>
+        <div class="otab" onclick="switchOTab('notes')">📌 NOTLAR</div>
+      </div>
+      <div class="output-content" id="outputConsole"></div>
+    </div>
+  </main>
+
+  <!-- RIGHT: AI -->
+  <aside class="ai-panel" aria-label="AI Öğretmen">
+    <div class="ai-header">
+      <div class="ai-avatar" aria-hidden="true">🤖</div>
+      <div>
+        <div class="ai-name">UNITY AI</div>
+        <div class="ai-status">Çevrimiçi</div>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg system">
+        <div class="ai-msg-label">⚡ SİSTEM</div>
+        Merhaba! Ben senim Unity & C# öğretmenin. Kodunu çalıştır, hataları analiz edeyim. Sorularını da buradan sorabilirsin.
+      </div>
+    </div>
+    <div class="ai-input-area">
+      <textarea id="aiInput" placeholder="Soru sor..." onkeydown="aiInputKey(event)" aria-label="AI'ya soru sor"></textarea>
+      <button class="ai-send" id="aiSendBtn" onclick="sendAiMessage()" aria-label="Gönder">➤</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Modals -->
+<div class="notif" id="notif" role="alert"></div>
+<div class="overlay" id="successOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2>🎉 TEBRİKLER!</h2>
+    <p id="successMsg">Görevi başarıyla tamamladın!</p>
+    <button class="modal-btn" onclick="nextLesson()">SONRAKI DERS →</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  ALL 20 LESSONS
+// ═══════════════════════════════════════════
+const LESSONS = [
+// ── TEMEL C# ──────────────────────────────
+{
+  id:0, title:"Değişkenler & Tipler", badge:"Temel C#", difficulty:"easy",
+  desc:"C#'ta her değer bir tipe sahiptir. Unity'de en çok kullanacağın tipler: int, float, string, bool ve Vector3.",
+  concepts:[
+    {type:"info",title:"📌 TEMEL TİPLER",text:"<code>int</code> = tam sayı &nbsp;|&nbsp; <code>float</code> = ondalıklı sayı &nbsp;|&nbsp; <code>string</code> = metin &nbsp;|&nbsp; <code>bool</code> = doğru/yanlış<br><br>Unity'ye özel: <code>Vector3</code> = 3D koordinat, <code>Color</code> = renk, <code>GameObject</code> = sahne objesi"},
+    {type:"warning",title:"⚠ DİKKAT",text:"Float sayılar yazılırken sonuna <code>f</code> ekle: <code>5.5f</code>. Eklenmezse C# bunu double olarak görür ve hata verir!"},
+    {type:"success",title:"✅ NAMING",text:"Değişken isimleri camelCase olur: <code>playerHealth</code>, <code>moveSpeed</code>. Boşluk, Türkçe karakter ve rakamla başlama!"}
+  ],
+  codePreview:`int can = 100;\nfloat hiz = 5.5f;\nstring ad = "Kahraman";\nbool zindaMi = true;\nVector3 konum = new Vector3(0, 1, 0);`,
+  task:"int, float, string ve bool tipinde 4 değişken tanımla. Hepsini Debug.Log() ile yazdır.",
+  starterCode:`using UnityEngine;\n\npublic class PlayerController : MonoBehaviour\n{\n    void Start()\n    {\n        // Görev: 4 farklı tipte değişken tanımla\n        // int, float, string, bool\n        // Debug.Log() ile her birini yazdır\n        \n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/int\s+\w+\s*=/.test(c))&&(/float\s+\w+\s*=\s*[\d.]+f/.test(c))&&(/string\s+\w+\s*=\s*"/.test(c))&&(/bool\s+\w+\s*=/.test(c))&&((c.match(/Debug\.Log/g)||[]).length>=4);
+    return{ok,errors:[!(/int\s+\w+\s*=/.test(c))?"int tipinde bir değişken bulunamadı":null,!(/float\s+\w+\s*=\s*[\d.]+f/.test(c))?"float değişken eksik — sayının sonuna 'f' ekle: örn. 5.5f":null,!(/string\s+\w+\s*=\s*"/.test(c))?'string değişken eksik — tırnak içinde metin: "merhaba"':null,!(/bool\s+\w+\s*=/.test(c))?"bool değişken eksik — true veya false değeri ata":null,((c.match(/Debug\.Log/g)||[]).length<4)?"4 adet Debug.Log() gerekiyor, her değişken için bir tane":null].filter(Boolean)};
+  }
+},
+{
+  id:1, title:"Koşullar & Döngüler", badge:"Temel C#", difficulty:"easy",
+  desc:"if/else koşulları ve for/while döngüleri programlamanın iskeletini oluşturur.",
+  concepts:[
+    {type:"info",title:"📌 IF / ELSE",text:"<code>if (koşul) { ... } else { ... }</code><br>Koşul operatörleri: <code>== != > &lt; >= &lt;=</code><br>Birden fazla: <code>&& (ve)</code> &nbsp; <code>|| (veya)</code>"},
+    {type:"purple",title:"🔄 FOR DÖNGÜSÜ",text:"<code>for (int i = 0; i &lt; 5; i++) { }</code><br>i=0'dan başlar, i&lt;5 koşulu sağlandığı sürece döner, her turda i artar."},
+    {type:"success",title:"✅ WHILE",text:"<code>while (koşul) { }</code> — koşul true olduğu sürece çalışır. Sonsuz döngüye dikkat!"}
+  ],
+  codePreview:`int puan = 85;\nif (puan >= 90) {\n    Debug.Log("Mükemmel!");\n} else if (puan >= 60) {\n    Debug.Log("Geçti");\n} else {\n    Debug.Log("Kaldı");\n}\n\nfor (int i = 1; i <= 5; i++) {\n    Debug.Log("Dalga " + i);\n}`,
+  task:"can değişkeni oluştur. Eğer can > 0 ise 'Oyuncu hayatta' yaz, değilse 'Game Over'. Sonra for döngüsüyle 1'den 5'e kadar say.",
+  starterCode:`using UnityEngine;\n\npublic class GameLogic : MonoBehaviour\n{\n    void Start()\n    {\n        int can = 50;\n        \n        // Görev 1: if/else koşulu\n        \n        \n        // Görev 2: 1'den 5'e for döngüsü\n        \n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/if\s*\(/.test(c))&&(/else/.test(c))&&(/for\s*\(/.test(c)||/while\s*\(/.test(c))&&((c.match(/Debug\.Log/g)||[]).length>=2);
+    return{ok,errors:[!(/if\s*\(/.test(c))?"if koşulu eksik":null,!(/else/.test(c))?"else bloğu eksik":null,!(/for\s*\(/.test(c)||/while\s*\(/.test(c))?"for veya while döngüsü eksik":null,((c.match(/Debug\.Log/g)||[]).length<2)?"En az 2 Debug.Log gerekiyor":null].filter(Boolean)};
+  }
+},
+{
+  id:2, title:"Fonksiyonlar & Scope", badge:"Temel C#", difficulty:"easy",
+  desc:"Fonksiyonlar kodu tekrar kullanılabilir bloklara ayırır. Unity'de her işlem bir fonksiyon içinde yapılır.",
+  concepts:[
+    {type:"info",title:"📌 FONKSİYON YAPISI",text:"<code>erişim dönüş-tipi Ad(parametreler) { }</code><br>• <code>void</code> = hiçbir şey döndürmez<br>• <code>int/float</code> = değer döndürür — <code>return</code> ile<br>• <code>public</code> = her yerden, <code>private</code> = sadece bu class"},
+    {type:"warning",title:"⚠ SCOPE",text:"Değişkenler tanımlandıkları blok içinde ({}) yaşar. Fonksiyon içindeki değişkene dışarıdan erişemezsin!"},
+    {type:"success",title:"✅ PARAMETRE & RETURN",text:"<code>int Topla(int a, int b) { return a + b; }</code><br>Fonksiyona veri gönder, sonucu al."}
+  ],
+  codePreview:`void SelamVer(string isim) {\n    Debug.Log("Merhaba " + isim);\n}\n\nint KareAl(int sayi) {\n    return sayi * sayi;\n}\n\nvoid Start() {\n    SelamVer("Oyuncu");\n    Debug.Log(KareAl(5));\n}`,
+  task:"3 fonksiyon yaz: HasarVer(int miktar), CanEkle(int miktar), CanlaMi() → bool. Hepsini Start() içinde çağır.",
+  starterCode:`using UnityEngine;\n\npublic class PlayerController : MonoBehaviour\n{\n    int can = 100;\n    \n    void Start()\n    {\n        // Fonksiyonları buradan çağır\n        \n    }\n    \n    // HasarVer fonksiyonu\n    \n    \n    // CanEkle fonksiyonu\n    \n    \n    // CanlaMi fonksiyonu (bool döndürmeli)\n    \n}`,
+  checkFn:(c)=>{
+    const ok=(/HasarVer/.test(c))&&(/CanEkle/.test(c))&&(/CanlaMi/.test(c))&&(/return/.test(c))&&(/Debug\.Log/.test(c));
+    return{ok,errors:[!(/HasarVer/.test(c))?"HasarVer(int miktar) fonksiyonu eksik":null,!(/CanEkle/.test(c))?"CanEkle(int miktar) fonksiyonu eksik":null,!(/CanlaMi/.test(c))?"CanlaMi() fonksiyonu eksik — bool döndürmeli":null,!(/return/.test(c))?"return ifadesi eksik — CanlaMi true/false döndürmeli":null,!(/Debug\.Log/.test(c))?"Debug.Log ile sonuçları yazdır":null].filter(Boolean)};
+  }
+},
+{
+  id:3, title:"Array & List Kullanımı", badge:"Temel C#", difficulty:"easy",
+  desc:"Birden fazla değeri tutmak için Array ve List kullanılır. Döngülerle birleşince çok güçlü olur.",
+  concepts:[
+    {type:"info",title:"📌 ARRAY",text:"<code>int[] sayilar = new int[5];</code><br><code>string[] isimler = {\"Ali\",\"Veli\",\"Deli\"};</code><br>Sabit boyut. İndeks 0'dan başlar: <code>sayilar[0]</code>"},
+    {type:"purple",title:"📋 LIST",text:"<code>List&lt;string&gt; liste = new List&lt;string&gt;();</code><br><code>liste.Add(\"eleman\");</code> &nbsp; <code>liste.Remove(\"eleman\");</code><br><code>liste.Count</code> = eleman sayısı. Dinamik boyut!"},
+    {type:"warning",title:"⚠ INDEX OUT OF RANGE",text:"En sık alınan hata! Array'in 5 elemanı varsa son indeks 4'tür, 5 değil. Hep <code>array.Length - 1</code>'i düşün."}
+  ],
+  codePreview:`string[] silahlar = {"Kılıç","Yay","Kalkan"};\nDebug.Log(silahlar[0]); // Kılıç\n\nList<int> puanlar = new List<int>();\npuanlar.Add(100);\npuanlar.Add(250);\nforeach (int p in puanlar) {\n    Debug.Log(p);\n}`,
+  task:"3 elemanlı bir string array oluştur (silah isimleri). Bir List<int> oluşturup 3 puan ekle. Her ikisini foreach ile yazdır.",
+  starterCode:`using UnityEngine;\nusing System.Collections.Generic;\n\npublic class InventorySystem : MonoBehaviour\n{\n    void Start()\n    {\n        // Görev 1: string array\n        \n        \n        // Görev 2: List<int>\n        \n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/string\s*\[\s*\]/.test(c)||/".*",".*",".*"/.test(c))&&(/List\s*</.test(c))&&(/\.Add\s*\(/.test(c))&&(/foreach/.test(c));
+    return{ok,errors:[!(/string\s*\[\s*\]/.test(c)||/".*",".*"/.test(c))?"string[] array oluşturulmamış":null,!(/List\s*</.test(c))?"List<> oluşturulmamış. using System.Collections.Generic; eklemeyi unutma!":null,!(/\.Add\s*\(/.test(c))?"liste.Add() ile eleman eklenmemiş":null,!(/foreach/.test(c))?"foreach döngüsü eksik":null].filter(Boolean)};
+  }
+},
+{
+  id:4, title:"Class & Object", badge:"Temel C#", difficulty:"medium",
+  desc:"Class bir şablondur, Object onun gerçek örneğidir. Oyun dünyasındaki her şeyi class ile modelleyebilirsin.",
+  concepts:[
+    {type:"info",title:"📌 CLASS YAPISI",text:"<code>class Araba { public string marka; public int hiz; }</code><br>Field = değişken, Method = fonksiyon, Property = akıllı field."},
+    {type:"purple",title:"🔧 CONSTRUCTOR",text:"<code>public Araba(string m, int h) { marka=m; hiz=h; }</code><br>Nesne oluşturulurken çalışır. <code>new Araba(\"BMW\",200)</code>"},
+    {type:"success",title:"✅ ENCAPSULATION",text:"<code>private int _can;</code> — dışarıdan erişilemesin<br><code>public int Can { get; private set; }</code> — Property ile kontrollü erişim"}
+  ],
+  codePreview:`public class Karakter\n{\n    public string isim;\n    public int can;\n    \n    public Karakter(string isim, int can) {\n        this.isim = isim;\n        this.can = can;\n    }\n    \n    public void BilgiYaz() {\n        Debug.Log(isim + " - Can: " + can);\n    }\n}`,
+  task:"Silah class'ı yaz. İsim(string), hasar(int), mermiSayisi(int) field'ları olsun. Constructor ve Ates() metodu ekle. Start'ta nesne oluştur.",
+  starterCode:`using UnityEngine;\n\npublic class WeaponSystem : MonoBehaviour\n{\n    void Start()\n    {\n        // Silah nesnesi oluştur ve Ates() çağır\n        \n    }\n}\n\n// Silah class'ını buraya yaz\n`,
+  checkFn:(c)=>{
+    const ok=(/class\s+Silah/.test(c))&&(/string/.test(c))&&(/int/.test(c))&&(/Ates\s*\(/.test(c))&&(/new\s+Silah/.test(c));
+    return{ok,errors:[!(/class\s+Silah/.test(c))?"Silah adında bir class tanımlanmamış":null,!(/string/.test(c))?"string field eksik (silah ismi)":null,!(/int/.test(c))?"int field eksik (hasar veya mermi)":null,!(/Ates\s*\(/.test(c))?"Ates() metodu eksik":null,!(/new\s+Silah/.test(c))?"Start() içinde 'new Silah()' ile nesne oluşturulmamış":null].filter(Boolean)};
+  }
+},
+// ── UNITY TEMELLERİ ───────────────────────
+{
+  id:5, title:"MonoBehaviour Lifecycle", badge:"Unity Temelleri", difficulty:"medium",
+  desc:"Unity'nin her script'i MonoBehaviour'dan türer. Hangi fonksiyon ne zaman çalışır — bunu bilmek her şeyin temelidir.",
+  concepts:[
+    {type:"info",title:"📌 YAŞAM DÖNGÜSÜ SIRASI",text:"<strong>Awake()</strong> → en önce, sahne yüklenir yüklenmez<br><strong>OnEnable()</strong> → obje aktif olduğunda<br><strong>Start()</strong> → ilk frame'den önce<br><strong>Update()</strong> → her frame (60fps=60x/sn)<br><strong>FixedUpdate()</strong> → fizik frame'i (sabit aralık)<br><strong>LateUpdate()</strong> → tüm Update'ler bittikten sonra<br><strong>OnDisable()</strong> → obje pasif olduğunda<br><strong>OnDestroy()</strong> → obje silindiğinde"},
+    {type:"warning",title:"⚠ AWAKE vs START",text:"Awake'te diğer script'lere referans verme — henüz hazır olmayabilirler. Kendi component'larını Awake'te, diğer script'lere referansları Start'ta al."},
+    {type:"purple",title:"💡 FIXEDUPDATE",text:"Fizik işlemleri (Rigidbody) her zaman FixedUpdate içinde yapılır. Update, frame rate'e bağlıdır — fizik hesaplamaları için tutarsız olur."}
+  ],
+  codePreview:`void Awake() {\n    rb = GetComponent<Rigidbody>();\n}\n\nvoid Start() {\n    Debug.Log("Oyun başladı");\n}\n\nvoid Update() {\n    // Her frame - input okuma\n}\n\nvoid FixedUpdate() {\n    // Her fizik frame - hareket\n}`,
+  task:"Awake, Start, Update ve FixedUpdate fonksiyonlarını yaz. Her birinde hangi sırayla çalıştığını Debug.Log ile göster. GetComponent<Rigidbody>() kullan.",
+  starterCode:`using UnityEngine;\n\npublic class LifecycleDemo : MonoBehaviour\n{\n    private Rigidbody rb;\n    private int frameCount = 0;\n    \n    // Awake buraya\n    \n    \n    // Start buraya\n    \n    \n    // Update buraya (sadece ilk 3 frame'i say)\n    \n    \n    // FixedUpdate buraya\n    \n}`,
+  checkFn:(c)=>{
+    const ok=(/void\s+Awake/.test(c))&&(/void\s+Start/.test(c))&&(/void\s+Update/.test(c))&&(/void\s+FixedUpdate/.test(c))&&(/GetComponent/.test(c));
+    return{ok,errors:[!(/void\s+Awake/.test(c))?"Awake() fonksiyonu eksik":null,!(/void\s+Start/.test(c))?"Start() fonksiyonu eksik":null,!(/void\s+Update/.test(c))?"Update() fonksiyonu eksik":null,!(/void\s+FixedUpdate/.test(c))?"FixedUpdate() fonksiyonu eksik":null,!(/GetComponent/.test(c))?"GetComponent<Rigidbody>() kullanılmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:6, title:"Transform & Hareket", badge:"Unity Temelleri", difficulty:"medium",
+  desc:"Transform, her GameObject'in pozisyon, rotasyon ve ölçeğini tutar. Hareket = Transform değiştirmek.",
+  concepts:[
+    {type:"info",title:"📌 TRANSFORM",text:"<code>transform.position</code> = dünya pozisyonu (Vector3)<br><code>transform.localPosition</code> = parent'a göre pozisyon<br><code>transform.rotation</code> = rotasyon (Quaternion)<br><code>transform.localScale</code> = boyut"},
+    {type:"purple",title:"🏃 HAREKET YÖNTEMLERİ",text:"<code>transform.Translate(yön * hiz * Time.deltaTime)</code> — basit<br><code>transform.position += hareket</code> — direkt<br><code>Vector3.MoveTowards()</code> — hedefe doğru<br><code>Vector3.Lerp()</code> — yumuşak geçiş"},
+    {type:"warning",title:"⚠ TIME.DELTATIME",text:"Hareketi her zaman <code>* Time.deltaTime</code> ile çarp! Yoksa 30fps'de yavaş, 120fps'de hızlı gider. deltaTime = bir frame'in süresi (saniye)."}
+  ],
+  codePreview:`public float hiz = 5f;\n\nvoid Update() {\n    // İleriye hareket\n    transform.Translate(\n        Vector3.forward * hiz * Time.deltaTime\n    );\n    \n    // Rotasyon\n    transform.Rotate(0, 90 * Time.deltaTime, 0);\n}`,
+  task:"Oyuncuyu WASD ile hareket ettir. public float speed = 5f tanımla. Time.deltaTime kullan. Q/E ile sola/sağa döndür.",
+  starterCode:`using UnityEngine;\n\npublic class PlayerMovement : MonoBehaviour\n{\n    public float speed = 5f;\n    public float rotSpeed = 90f;\n    \n    void Update()\n    {\n        // WASD hareketi\n        \n        \n        // Q/E rotasyon\n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/speed/.test(c))&&(/Time\.deltaTime/.test(c))&&(/transform\.(Translate|position)/.test(c))&&(/Input\.GetKey|Input\.GetAxis/.test(c));
+    return{ok,errors:[!(/speed/.test(c))?"speed değişkeni tanımlanmamış":null,!(/Time\.deltaTime/.test(c))?"Time.deltaTime kullanılmamış — hız frame rate'e bağımsız olmalı":null,!(/transform\.(Translate|position)/.test(c))?"transform.Translate() veya transform.position kullanılmamış":null,!(/Input\.GetKey|Input\.GetAxis/.test(c))?"Input.GetKey() veya Input.GetAxis() ile klavye girişi okunmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:7, title:"Input Sistemi", badge:"Unity Temelleri", difficulty:"medium",
+  desc:"Oyuncu girişlerini okumak için Input sistemi kullanılır. Klavye, mouse, gamepad — hepsini buradan alırsın.",
+  concepts:[
+    {type:"info",title:"📌 INPUT METODLARI",text:"<code>Input.GetKey(KeyCode.Space)</code> — basılı tutulduğu sürece true<br><code>Input.GetKeyDown(KeyCode.W)</code> — sadece basıldığı frame'de true<br><code>Input.GetKeyUp(KeyCode.W)</code> — bırakıldığı frame'de true"},
+    {type:"purple",title:"🕹 AXIS (EKSENler)",text:"<code>Input.GetAxis(\"Horizontal\")</code> — A/D veya ←/→ → -1 ile 1 arası<br><code>Input.GetAxis(\"Vertical\")</code> — W/S veya ↑/↓<br><code>Input.GetAxisRaw()</code> — yumuşatma yok, tam -1, 0, 1"},
+    {type:"success",title:"✅ MOUSE",text:"<code>Input.GetMouseButtonDown(0)</code> — sol tık<br><code>Input.mousePosition</code> — ekrandaki pozisyon (pixel)<br><code>Input.GetAxis(\"Mouse X/Y\")</code> — mouse hareketi"}
+  ],
+  codePreview:`void Update() {\n    float h = Input.GetAxis("Horizontal");\n    float v = Input.GetAxis("Vertical");\n    Vector3 hareket = new Vector3(h,0,v);\n    transform.Translate(hareket * speed * Time.deltaTime);\n    \n    if (Input.GetKeyDown(KeyCode.Space))\n        Zipla();\n    \n    if (Input.GetMouseButtonDown(0))\n        Ates();\n}`,
+  task:"GetAxis ile hareket, Space ile zıplama (Debug.Log), sol mouse tık ile ateş (Debug.Log) sistemi kur. Tüm girdileri tek Update içinde yaz.",
+  starterCode:`using UnityEngine;\n\npublic class InputController : MonoBehaviour\n{\n    public float speed = 5f;\n    \n    void Update()\n    {\n        // Hareket (GetAxis kullan)\n        \n        \n        // Zıplama (Space)\n        \n        \n        // Ateş (sol mouse)\n        \n    }\n    \n    void Zipla() { Debug.Log("Zıpladı!"); }\n    void Ates() { Debug.Log("Ateş!"); }\n}`,
+  checkFn:(c)=>{
+    const ok=(/GetAxis/.test(c))&&(/GetKeyDown|GetKey/.test(c))&&(/GetMouseButton/.test(c))&&(/Space/.test(c));
+    return{ok,errors:[!(/GetAxis/.test(c))?"Input.GetAxis() ile hareket eksik":null,!(/GetKeyDown|GetKey/.test(c))?"Input.GetKeyDown() ile zıplama eksik":null,!(/GetMouseButton/.test(c))?"Input.GetMouseButton() ile ateş eksik":null,!(/Space/.test(c))?"KeyCode.Space kullanılmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:8, title:"Rigidbody & Fizik", badge:"Unity Temelleri", difficulty:"medium",
+  desc:"Rigidbody component'ı objeye fizik motoru ekler. Yerçekimi, kuvvet, çarpışma Unity'nin PhysX motoru tarafından hesaplanır.",
+  concepts:[
+    {type:"info",title:"📌 RİGİDBODY KULLANIMI",text:"Inspector'dan ekle veya: <code>rb = GetComponent&lt;Rigidbody&gt;();</code><br><code>rb.AddForce(yön * kuvvet)</code> — kuvvet uygula<br><code>rb.velocity</code> — anlık hız (Vector3)<br><code>rb.mass</code> — kütle"},
+    {type:"warning",title:"⚠ ÖNEMLİ",text:"Rigidbody olan objeyi <code>transform.position</code> ile taşıma — fizik hesapları bozulur! Bunun yerine <code>rb.MovePosition()</code> veya <code>rb.velocity</code> kullan."},
+    {type:"purple",title:"💡 FORCE MODE",text:"<code>ForceMode.Force</code> — sürekli kuvvet (varsayılan)<br><code>ForceMode.Impulse</code> — anlık darbe (zıplama için ideal)<br><code>ForceMode.VelocityChange</code> — kütleyi yok say"}
+  ],
+  codePreview:`private Rigidbody rb;\npublic float jumpForce = 500f;\n\nvoid Awake() {\n    rb = GetComponent<Rigidbody>();\n}\n\nvoid Update() {\n    if (Input.GetKeyDown(KeyCode.Space))\n        rb.AddForce(Vector3.up * jumpForce,\n            ForceMode.Impulse);\n}\n\nvoid FixedUpdate() {\n    float h = Input.GetAxis("Horizontal");\n    rb.velocity = new Vector3(h * 5f,\n        rb.velocity.y, 0);\n}`,
+  task:"Rigidbody al, Space ile zıpla (ForceMode.Impulse), WASD ile velocity set et (FixedUpdate içinde). Rigidbody'yi Awake'te al.",
+  starterCode:`using UnityEngine;\n\npublic class PhysicsPlayer : MonoBehaviour\n{\n    public float moveSpeed = 5f;\n    public float jumpForce = 300f;\n    private Rigidbody rb;\n    \n    // Awake - Rigidbody al\n    \n    \n    // Update - zıplama\n    \n    \n    // FixedUpdate - hareket\n    \n}`,
+  checkFn:(c)=>{
+    const ok=(/GetComponent\s*<\s*Rigidbody/.test(c))&&(/AddForce/.test(c))&&(/Impulse/.test(c))&&(/FixedUpdate/.test(c))&&(/velocity|MovePosition/.test(c));
+    return{ok,errors:[!(/GetComponent\s*<\s*Rigidbody/.test(c))?"GetComponent<Rigidbody>() eksik — Awake içinde yap":null,!(/AddForce/.test(c))?"rb.AddForce() eksik — zıplama için kullan":null,!(/Impulse/.test(c))?"ForceMode.Impulse eksik — zıplama için doğru mod bu":null,!(/FixedUpdate/.test(c))?"FixedUpdate() eksik — fizik işlemleri buraya":null,!(/velocity|MovePosition/.test(c))?"rb.velocity veya rb.MovePosition() ile hareket yok":null].filter(Boolean)};
+  }
+},
+{
+  id:9, title:"Collision & Trigger", badge:"Unity Temelleri", difficulty:"medium",
+  desc:"Collider'lar çarpışma algılamayı sağlar. OnCollision ile fiziksel çarpışma, OnTrigger ile geçiş noktaları yapılır.",
+  concepts:[
+    {type:"info",title:"📌 COLLISION EVENTS",text:"<code>OnCollisionEnter(Collision col)</code> — çarpışma başında<br><code>OnCollisionStay(Collision col)</code> — çarpışma süresince<br><code>OnCollisionExit(Collision col)</code> — çarpışma bitince<br>İki tarafta da Collider olmalı!"},
+    {type:"purple",title:"🔵 TRIGGER",text:"Collider'ın <strong>Is Trigger</strong> kutusu işaretli. Fiziksel engel oluşturmaz ama geçişi algılar.<br><code>OnTriggerEnter(Collider other)</code>"},
+    {type:"success",title:"✅ TAG KONTROLÜ",text:'<code>if (col.gameObject.tag == "Enemy") { }</code><br>veya<br><code>if (col.gameObject.CompareTag("Enemy")) { }</code><br>CompareTag daha performanslı!'}
+  ],
+  codePreview:`void OnCollisionEnter(Collision col) {\n    if (col.gameObject.CompareTag("Enemy")) {\n        HasarAl(10);\n    }\n}\n\nvoid OnTriggerEnter(Collider other) {\n    if (other.CompareTag("Coin")) {\n        puan += 10;\n        Destroy(other.gameObject);\n    }\n}`,
+  task:"OnCollisionEnter ile 'Enemy' tag'ine çarptığında hasar al. OnTriggerEnter ile 'Coin' trigger'ına girildiğinde puan ekle ve objeyi sil.",
+  starterCode:`using UnityEngine;\n\npublic class CollisionHandler : MonoBehaviour\n{\n    public int can = 100;\n    public int puan = 0;\n    \n    // OnCollisionEnter - Enemy çarpması\n    \n    \n    // OnTriggerEnter - Coin toplama\n    \n    \n    void HasarAl(int miktar) {\n        can -= miktar;\n        Debug.Log("Can: " + can);\n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/OnCollisionEnter/.test(c))&&(/OnTriggerEnter/.test(c))&&(/CompareTag|\.tag\s*==/.test(c))&&(/Destroy/.test(c));
+    return{ok,errors:[!(/OnCollisionEnter/.test(c))?"OnCollisionEnter() eksik":null,!(/OnTriggerEnter/.test(c))?"OnTriggerEnter() eksik":null,!(/CompareTag|\.tag\s*==/.test(c))?"Tag kontrolü eksik — CompareTag() kullan":null,!(/Destroy/.test(c))?"Destroy() ile coin silinmemiş":null].filter(Boolean)};
+  }
+},
+// ── İLERİ SEVİYE ──────────────────────────
+{
+  id:10, title:"Coroutine & Async", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Coroutine'ler zaman içinde yayılan işlemler yapar. Bekleme, fade, spawn — bunlar için idealdir.",
+  concepts:[
+    {type:"info",title:"📌 COROUTINE",text:"<code>IEnumerator FonkAdı() { yield return ...; }</code><br><code>StartCoroutine(FonkAdı());</code> ile başlat<br><code>StopCoroutine()</code> ile durdur"},
+    {type:"purple",title:"⏱ YIELD TÜRLERI",text:"<code>yield return null</code> — bir sonraki frame'e kadar bekle<br><code>yield return new WaitForSeconds(2f)</code> — 2 saniye bekle<br><code>yield return new WaitUntil(() => koşul)</code> — koşul olana dek"},
+    {type:"warning",title:"⚠ DİKKAT",text:"Coroutine obje deactivate olunca durur! Önemli işlemler için objeyi aktif tut veya DontDestroyOnLoad kullan."}
+  ],
+  codePreview:`IEnumerator SpawnDusman() {\n    while (true) {\n        Instantiate(dusmanPrefab,\n            RandomKonum(), Quaternion.identity);\n        yield return new WaitForSeconds(3f);\n    }\n}\n\nvoid Start() {\n    StartCoroutine(SpawnDusman());\n}`,
+  task:"3 saniyelik bir geri sayım yapan Coroutine yaz (3-2-1-Başla!). Sonra sonsuz döngüyle 5 saniyede bir spawn yapan bir tane daha.",
+  starterCode:`using UnityEngine;\nusing System.Collections;\n\npublic class CoroutineDemo : MonoBehaviour\n{\n    void Start()\n    {\n        StartCoroutine(GeriSayim());\n        StartCoroutine(SpawnDongusu());\n    }\n    \n    // GeriSayim: 3-2-1-Başla\n    IEnumerator GeriSayim()\n    {\n        // Buraya yaz\n    }\n    \n    // SpawnDongusu: 5 saniyede bir\n    IEnumerator SpawnDongusu()\n    {\n        // Buraya yaz\n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/IEnumerator/.test(c))&&(/yield return new WaitForSeconds/.test(c))&&(/StartCoroutine/.test(c))&&(/while\s*\(\s*true/.test(c));
+    return{ok,errors:[!(/IEnumerator/.test(c))?"IEnumerator dönüş tipi eksik":null,!(/yield return new WaitForSeconds/.test(c))?"WaitForSeconds() kullanılmamış":null,!(/StartCoroutine/.test(c))?"StartCoroutine() ile başlatılmamış":null,!(/while\s*\(\s*true/.test(c))?"Sonsuz döngü (while(true)) eksik — spawn coroutine'inde lazım":null].filter(Boolean)};
+  }
+},
+{
+  id:11, title:"OOP & Inheritance", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Nesne tabanlı programlama ile büyük kodları yönet. Kalıtım, polimorfizm ve abstract class öğren.",
+  concepts:[
+    {type:"info",title:"📌 INHERITANCE",text:"<code>class Goblin : Dusman { }</code><br>Goblin, Dusman'ın tüm özelliklerini alır. <code>base.Metod()</code> ile parent'ı çağır."},
+    {type:"purple",title:"🔷 ABSTRACT & VIRTUAL",text:"<code>abstract void Saldir()</code> — alt class mutlaka implement etmeli<br><code>virtual void Olum()</code> — alt class override edebilir<br><code>override void Olum()</code> — parent'ı ezer"},
+    {type:"success",title:"✅ INTERFACE",text:"<code>interface IDamageable { void TakeDamage(int dmg); }</code><br>Birden fazla interface uygulanabilir. Birden fazla class miras alınamaz."}
+  ],
+  codePreview:`public abstract class Dusman : MonoBehaviour {\n    public int can;\n    public abstract void Saldir();\n    \n    public virtual void Hasar(int m) {\n        can -= m;\n        if (can <= 0) Ol();\n    }\n    protected virtual void Ol() {\n        Destroy(gameObject);\n    }\n}\n\npublic class Goblin : Dusman {\n    public override void Saldir() {\n        Debug.Log("Goblin saldırdı!");\n    }\n}`,
+  task:"abstract Dusman class'ı yaz (can, Saldir(), Hasar()). Goblin ve Ejderha olarak extend et. Her birinde Saldir() farklı davransın.",
+  starterCode:`using UnityEngine;\n\n// Abstract base class\npublic abstract class Dusman : MonoBehaviour\n{\n    // can field\n    // abstract Saldir()\n    // virtual Hasar(int miktar)\n}\n\n// Goblin - Dusman'dan türet\n\n\n// Ejderha - Dusman'dan türet\n\n\npublic class OOPDemo : MonoBehaviour\n{\n    void Start()\n    {\n        Debug.Log("OOP sistemi kuruldu");\n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/abstract\s+class\s+Dusman/.test(c))&&(/abstract/.test(c)&&/Saldir/.test(c))&&(/class\s+Goblin\s*:\s*Dusman/.test(c))&&(/class\s+Ejderha\s*:\s*Dusman/.test(c))&&(/override/.test(c));
+    return{ok,errors:[!(/abstract\s+class\s+Dusman/.test(c))?"abstract class Dusman tanımlanmamış":null,!(/abstract/.test(c)&&/Saldir/.test(c))?"abstract void Saldir() eksik":null,!(/class\s+Goblin\s*:\s*Dusman/.test(c))?"Goblin : Dusman kalıtımı yok":null,!(/class\s+Ejderha\s*:\s*Dusman/.test(c))?"Ejderha : Dusman kalıtımı yok":null,!(/override/.test(c))?"override anahtar kelimesi kullanılmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:12, title:"ScriptableObject", badge:"İleri Seviye", difficulty:"hard",
+  desc:"ScriptableObject ile oyun verilerini prefab'lardan bağımsız tut. Silah istatistikleri, düşman veri tabanı için ideal.",
+  concepts:[
+    {type:"info",title:"📌 SCRIPTABLEOBJECT",text:"<code>[CreateAssetMenu] public class SilahData : ScriptableObject { }</code><br>Project penceresinde asset olarak oluşturulur. Tüm prefab'lar aynı datayı paylaşabilir."},
+    {type:"success",title:"✅ AVANTAJLAR",text:"• Runtime'da değişiklik → tüm nesnelere yansır<br>• Prefab şişmesi yok<br>• Inspector'da düzenlenebilir<br>• Build'de memory verimli"},
+    {type:"warning",title:"⚠ DİKKAT",text:"ScriptableObject'teki değişiklikler Play Mode'da kalıcı değil (bazen kalır)! Runtime'da değiştirilecek veriler için kopyasını kullan."}
+  ],
+  codePreview:`[CreateAssetMenu(\n    menuName="Oyun/Silah Verisi")]\npublic class SilahData : ScriptableObject\n{\n    public string silahAdi;\n    public int hasar;\n    public float atisHizi;\n    public Sprite ikon;\n}\n\n// Kullanan script:\npublic class Silah : MonoBehaviour {\n    public SilahData data;\n    void Ates() {\n        Debug.Log(data.silahAdi + " ateş etti!");\n    }\n}`,
+  task:"KarakterData adında ScriptableObject oluştur (isim, maxCan, hiz, seviye). Kullanan bir MonoBehaviour yaz ve Start'ta verileri yazdır.",
+  starterCode:`using UnityEngine;\n\n[CreateAssetMenu(menuName="Oyun/Karakter Verisi")]\npublic class KarakterData : ScriptableObject\n{\n    // Field'ları buraya ekle\n    \n}\n\npublic class KarakterScript : MonoBehaviour\n{\n    public KarakterData data;\n    \n    void Start()\n    {\n        // data'nın field'larını Debug.Log ile yazdır\n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/ScriptableObject/.test(c))&&(/CreateAssetMenu/.test(c))&&(/KarakterData/.test(c))&&(/public\s+(int|float|string)/.test(c))&&(/Debug\.Log/.test(c));
+    return{ok,errors:[!(/ScriptableObject/.test(c))?"ScriptableObject'ten türetilmemiş":null,!(/CreateAssetMenu/.test(c))?"[CreateAssetMenu] attribute eksik":null,!(/KarakterData/.test(c))?"KarakterData class adı kullanılmamış":null,!(/public\s+(int|float|string)/.test(c))?"Public field'lar eksik (isim, maxCan, hiz, seviye)":null,!(/Debug\.Log/.test(c))?"Debug.Log ile veriler yazdırılmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:13, title:"Event Sistemi & Observer", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Event sistemi scriptler arası bağımlılığı keser. GameManager'ı doğrudan çağırmak yerine event fırlat, dinleyenler tepki versin.",
+  concepts:[
+    {type:"info",title:"📌 ACTION EVENT",text:"<code>public static event Action&lt;int&gt; OyuncuCanDegisti;</code><br>Tetikle: <code>OyuncuCanDegisti?.Invoke(85);</code><br>Dinle: <code>OyuncuCanDegisti += CanBarciniGuncelle;</code>"},
+    {type:"warning",title:"⚠ MEMORY LEAK",text:"Subscribe ettiğin event'i OnDisable veya OnDestroy'da unsubscribe et! <code>OyuncuCanDegisti -= CanBarciniGuncelle;</code> Yoksa obje silinse bile listener hafızada kalır."},
+    {type:"purple",title:"💡 UNITY EVENTS",text:"Inspector'da atanabilen event'ler için <code>UnityEvent</code> kullan. Kod yazmadan Inspector'dan listener eklenebilir."}
+  ],
+  codePreview:`public static class OyunEventleri {\n    public static event Action<int> CanDegisti;\n    public static event Action OyunBitti;\n    \n    public static void CanGuncelle(int can) =>\n        CanDegisti?.Invoke(can);\n}\n\n// UI script:\nvoid OnEnable() {\n    OyunEventleri.CanDegisti += CanYaz;\n}\nvoid OnDisable() {\n    OyunEventleri.CanDegisti -= CanYaz;\n}`,
+  task:"Static OyunEventleri class yaz. OyuncuOldu ve PuanArtir(int) event'leri olsun. Bir script tetiklesin, başka bir script dinlesin.",
+  starterCode:`using UnityEngine;\nusing System;\n\n// Event hub\npublic static class OyunEventleri\n{\n    // Event'leri buraya ekle\n    \n}\n\n// Tetikleyen\npublic class OyuncuScript : MonoBehaviour\n{\n    void Update()\n    {\n        if (Input.GetKeyDown(KeyCode.K))\n        {\n            // OyuncuOldu event'ini tetikle\n        }\n    }\n}\n\n// Dinleyen\npublic class UIScript : MonoBehaviour\n{\n    void OnEnable() { /* subscribe */ }\n    void OnDisable() { /* unsubscribe */ }\n}`,
+  checkFn:(c)=>{
+    const ok=(/static\s+class\s+OyunEventleri/.test(c))&&(/event\s+Action/.test(c))&&(/\?\.\s*Invoke|Invoke\s*\(/.test(c))&&(/OnEnable/.test(c))&&(/OnDisable/.test(c));
+    return{ok,errors:[!(/static\s+class\s+OyunEventleri/.test(c))?"static class OyunEventleri eksik":null,!(/event\s+Action/.test(c))?"event Action tanımlanmamış":null,!(/\?\.\s*Invoke|Invoke\s*\(/.test(c))?"Event tetiklenmemiş — ?.Invoke() kullan":null,!(/OnEnable/.test(c))?"OnEnable'da subscribe eksik":null,!(/OnDisable/.test(c))?"OnDisable'da unsubscribe eksik — memory leak olur!":null].filter(Boolean)};
+  }
+},
+{
+  id:14, title:"Object Pooling", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Instantiate/Destroy çok maliyetlidir. Object Pool ile objeleri geri dönüştür, performansı katla.",
+  concepts:[
+    {type:"info",title:"📌 POOL MANTIĞI",text:"Başlangıçta N adet obje oluştur, hepsini devre dışı bırak. Gerekince aktif et, işi bitince tekrar devre dışı bırak. Destroy yok!"},
+    {type:"success",title:"✅ UNITY BUILT-IN POOL",text:"Unity 2021+: <code>ObjectPool&lt;T&gt;</code> built-in var.<br><code>new ObjectPool&lt;GameObject&gt;(createFn, onGet, onRelease)</code>"},
+    {type:"warning",title:"⚠ NE ZAMAN KULLAN",text:"Mermi, düşman, parçacık gibi sık oluşturulan/silinen objeler için şart. Az sayıda, nadiren oluşturulan objeler için gerek yok."}
+  ],
+  codePreview:`Queue<GameObject> pool = new Queue<GameObject>();\n\nvoid BashangicHazirla(int sayi) {\n    for (int i = 0; i < sayi; i++) {\n        var obj = Instantiate(prefab);\n        obj.SetActive(false);\n        pool.Enqueue(obj);\n    }\n}\n\nGameObject Al() {\n    if (pool.Count > 0) {\n        var obj = pool.Dequeue();\n        obj.SetActive(true);\n        return obj;\n    }\n    return Instantiate(prefab);\n}\n\nvoid GeriKoy(GameObject obj) {\n    obj.SetActive(false);\n    pool.Enqueue(obj);\n}`,
+  task:"Queue<GameObject> tabanlı bir mermi pool yaz. BashangicHazirla(10), MermilAl(), MermiGeriKoy() metodları olsun. Space'e basınca mermi al.",
+  starterCode:`using UnityEngine;\nusing System.Collections.Generic;\n\npublic class BulletPool : MonoBehaviour\n{\n    public GameObject mermPrefab;\n    private Queue<GameObject> pool = new Queue<GameObject>();\n    \n    void Start()\n    {\n        BashangicHazirla(10);\n    }\n    \n    void Update()\n    {\n        if (Input.GetKeyDown(KeyCode.Space))\n        {\n            GameObject m = MermiAl();\n            Debug.Log("Mermi alındı: " + m.name);\n            // 2 saniye sonra geri koy (Coroutine ile)\n        }\n    }\n    \n    void BashangicHazirla(int sayi) { }\n    GameObject MermiAl() { return null; }\n    void MermiGeriKoy(GameObject m) { }\n}`,
+  checkFn:(c)=>{
+    const ok=(/Queue\s*</.test(c))&&(/BashangicHazirla/.test(c))&&(/MermiAl/.test(c))&&(/MermiGeriKoy/.test(c))&&(/Enqueue/.test(c))&&(/Dequeue/.test(c))&&(/SetActive/.test(c));
+    return{ok,errors:[!(/Queue\s*</.test(c))?"Queue<GameObject> kullanılmamış":null,!(/BashangicHazirla/.test(c))?"BashangicHazirla() metodu eksik":null,!(/MermiAl/.test(c))?"MermiAl() metodu eksik":null,!(/MermiGeriKoy/.test(c))?"MermiGeriKoy() metodu eksik":null,!(/Enqueue/.test(c))?"pool.Enqueue() eksik":null,!(/Dequeue/.test(c))?"pool.Dequeue() eksik":null,!(/SetActive/.test(c))?"SetActive() ile aktif/pasif yapılmamış":null].filter(Boolean)};
+  }
+},
+{
+  id:15, title:"Singleton & GameManager", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Singleton pattern, bir class'tan sadece bir örnek olmasını garanti eder. GameManager, AudioManager gibi sistemler için idealdir.",
+  concepts:[
+    {type:"info",title:"📌 SINGLETON",text:"<code>public static GameManager Instance;</code><br>Awake'te: <code>if (Instance==null) Instance=this; else Destroy(gameObject);</code>"},
+    {type:"success",title:"✅ DONTDESTROYONLOAD",text:"<code>DontDestroyOnLoad(gameObject);</code> — Sahne geçişinde yok olmaz. Singleton ile birlikte kullan."},
+    {type:"warning",title:"⚠ SINGLETON TUZAĞI",text:"Her şeyi Singleton yapma! Sadece global, tek olması gereken sistemler için. Aşırı kullanım kod bağımlılığı yaratır."}
+  ],
+  codePreview:`public class GameManager : MonoBehaviour\n{\n    public static GameManager Instance;\n    \n    public int Puan { get; private set; }\n    public int Can { get; private set; }\n    \n    void Awake() {\n        if (Instance == null) {\n            Instance = this;\n            DontDestroyOnLoad(gameObject);\n        } else {\n            Destroy(gameObject);\n        }\n    }\n    \n    public void PuanEkle(int m) {\n        Puan += m;\n        Debug.Log("Puan: " + Puan);\n    }\n}`,
+  task:"GameManager Singleton yaz. Puan ve Can property'leri, PuanEkle() ve HasarAl() metodları olsun. DontDestroyOnLoad ekle. Başka script'ten erişimi göster.",
+  starterCode:`using UnityEngine;\n\npublic class GameManager : MonoBehaviour\n{\n    // Singleton instance\n    \n    \n    // Property'ler\n    \n    \n    void Awake()\n    {\n        // Singleton kurulumu + DontDestroyOnLoad\n        \n    }\n    \n    public void PuanEkle(int miktar) { }\n    public void HasarAl(int miktar) { }\n}\n\n// Başka bir script'ten erişim\npublic class TestScript : MonoBehaviour\n{\n    void Start() {\n        GameManager.Instance.PuanEkle(100);\n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/static\s+GameManager\s+Instance/.test(c))&&(/Instance\s*=\s*this/.test(c))&&(/DontDestroyOnLoad/.test(c))&&(/Destroy\s*\(\s*gameObject/.test(c))&&(/GameManager\.Instance/.test(c));
+    return{ok,errors:[!(/static\s+GameManager\s+Instance/.test(c))?"static Instance eksik":null,!(/Instance\s*=\s*this/.test(c))?"Instance = this ataması yok":null,!(/DontDestroyOnLoad/.test(c))?"DontDestroyOnLoad() eksik":null,!(/Destroy\s*\(\s*gameObject/.test(c))?"Duplicate kontrolü yok — else Destroy(gameObject) gerekli":null,!(/GameManager\.Instance/.test(c))?"GameManager.Instance ile dışarıdan erişim gösterilmemiş":null].filter(Boolean)};
+  }
+},
+{
+  id:16, title:"UI & Canvas Sistemi", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Unity UI sistemi Canvas üzerine kurulu. TMP text, slider, button — bunları script ile kontrol etmeyi öğren.",
+  concepts:[
+    {type:"info",title:"📌 UI REFERANSLARı",text:"Inspector'dan sürükle veya: <code>GetComponentInChildren&lt;TextMeshProUGUI&gt;()</code><br><code>using TMPro;</code> eklemeyi unutma!"},
+    {type:"purple",title:"🖱 BUTTON EVENT",text:"<code>button.onClick.AddListener(FonkAdı);</code><br>veya Inspector'da OnClick event'ine metodunu ekle."},
+    {type:"success",title:"✅ CANVAS RENDER MODE",text:"<strong>Screen Space Overlay</strong>: Kameranın önünde, her zaman görünür<br><strong>Screen Space Camera</strong>: Kameraya bağlı<br><strong>World Space</strong>: 3D dünyada fiziksel UI"}
+  ],
+  codePreview:`using UnityEngine;\nusing UnityEngine.UI;\nusing TMPro;\n\npublic class UIManager : MonoBehaviour {\n    public TextMeshProUGUI puanText;\n    public Slider canSlider;\n    public Button yenidenBtn;\n    \n    void Start() {\n        yenidenBtn.onClick.AddListener(YenidenBasla);\n    }\n    \n    public void PuanGuncelle(int p) {\n        puanText.text = "PUAN: " + p;\n    }\n    \n    public void CanGuncelle(float oran) {\n        canSlider.value = oran; // 0-1 arası\n    }\n}`,
+  task:"UIManager yaz. TextMeshProUGUI puanText, Slider canSlider, Button yenidenBtn. Button click listener ekle. Puan ve can güncelleme metotları yaz.",
+  starterCode:`using UnityEngine;\nusing UnityEngine.UI;\nusing TMPro;\n\npublic class UIManager : MonoBehaviour\n{\n    // UI referansları (public)\n    \n    \n    void Start()\n    {\n        // Button listener ekle\n        \n    }\n    \n    // PuanGuncelle(int puan)\n    \n    \n    // CanGuncelle(float oran) - 0 ile 1 arası\n    \n    \n    void YenidenBasla()\n    {\n        Debug.Log("Yeniden başlatılıyor...");\n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/TextMeshProUGUI/.test(c))&&(/Slider/.test(c))&&(/Button/.test(c))&&(/onClick\.AddListener/.test(c))&&(/PuanGuncelle/.test(c))&&(/CanGuncelle/.test(c));
+    return{ok,errors:[!(/TextMeshProUGUI/.test(c))?"TextMeshProUGUI eksik — using TMPro; eklemeyi unutma":null,!(/Slider/.test(c))?"Slider referansı eksik":null,!(/Button/.test(c))?"Button referansı eksik":null,!(/onClick\.AddListener/.test(c))?"onClick.AddListener() ile event eklenmemiş":null,!(/PuanGuncelle/.test(c))?"PuanGuncelle() metodu eksik":null,!(/CanGuncelle/.test(c))?"CanGuncelle() metodu eksik":null].filter(Boolean)};
+  }
+},
+{
+  id:17, title:"Save & Load Sistemi", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Oyun verilerini kaydetmek için PlayerPrefs (basit) veya JSON (kompleks) kullanılır.",
+  concepts:[
+    {type:"info",title:"📌 PLAYERPREFS",text:"<code>PlayerPrefs.SetInt(\"Puan\", 500);</code><br><code>int p = PlayerPrefs.GetInt(\"Puan\", 0);</code><br><code>PlayerPrefs.Save();</code> — diske yaz<br>Basit ama sadece int/float/string!"},
+    {type:"purple",title:"💾 JSON SİSTEMİ",text:"<code>JsonUtility.ToJson(veri)</code> → string<br><code>JsonUtility.FromJson&lt;T&gt;(json)</code> → nesne<br><code>File.WriteAllText(yol, json)</code> ile kaydet"},
+    {type:"success",title:"✅ KAYIT YOLU",text:"<code>Application.persistentDataPath</code> — platformlar arası geçerli kayıt yolu. Asla hardcode path yazma!"}
+  ],
+  codePreview:`[System.Serializable]\npublic class OyunKaydi {\n    public int puan;\n    public int seviye;\n    public float oyunSuresi;\n}\n\npublic void Kaydet() {\n    string json = JsonUtility.ToJson(kayit);\n    string yol = Application.persistentDataPath\n        + "/kayit.json";\n    File.WriteAllText(yol, json);\n}\n\npublic OyunKaydi Yukle() {\n    string yol = Application.persistentDataPath\n        + "/kayit.json";\n    if (File.Exists(yol)) {\n        string json = File.ReadAllText(yol);\n        return JsonUtility.FromJson<OyunKaydi>(json);\n    }\n    return new OyunKaydi();\n}`,
+  task:"[Serializable] OyunKaydi class'ı yaz. JSON ile kaydet ve yükle. PlayerPrefs ile de highscore kaydet. Hepsini test et.",
+  starterCode:`using UnityEngine;\nusing System.IO;\n\n[System.Serializable]\npublic class OyunKaydi\n{\n    // puan, seviye, oyunSuresi field'ları\n}\n\npublic class SaveSystem : MonoBehaviour\n{\n    private OyunKaydi kayit = new OyunKaydi();\n    \n    void Start()\n    {\n        kayit.puan = 999;\n        kayit.seviye = 5;\n        Kaydet();\n        OyunKaydi yuklenen = Yukle();\n        Debug.Log("Yüklendi: " + yuklenen.puan);\n    }\n    \n    void Kaydet() { }\n    OyunKaydi Yukle() { return null; }\n}`,
+  checkFn:(c)=>{
+    const ok=(/System\.Serializable/.test(c))&&(/JsonUtility\.ToJson/.test(c))&&(/JsonUtility\.FromJson/.test(c))&&(/persistentDataPath/.test(c))&&(/File\.WriteAllText|File\.ReadAllText/.test(c));
+    return{ok,errors:[!(/System\.Serializable/.test(c))?"[System.Serializable] attribute eksik":null,!(/JsonUtility\.ToJson/.test(c))?"JsonUtility.ToJson() eksik":null,!(/JsonUtility\.FromJson/.test(c))?"JsonUtility.FromJson() eksik":null,!(/persistentDataPath/.test(c))?"Application.persistentDataPath kullanılmamış":null,!(/File\.WriteAllText|File\.ReadAllText/.test(c))?"File.WriteAllText/ReadAllText eksik — using System.IO; eklemeyi unut ma":null].filter(Boolean)};
+  }
+},
+{
+  id:18, title:"NavMesh & Yapay Zeka", badge:"İleri Seviye", difficulty:"hard",
+  desc:"NavMesh ile düşmanlar engelleri aşarak hedefe gidebilir. NavMeshAgent component'ı yol bulma motorunu yönetir.",
+  concepts:[
+    {type:"info",title:"📌 NAVMESH KURULUM",text:"1. Window → AI → Navigation'ı aç<br>2. Zemini seç → Navigation Static işaretle<br>3. Bake butonuna bas<br>4. Düşmana NavMeshAgent component ekle"},
+    {type:"purple",title:"🧠 NAVMESHAGENT",text:"<code>agent.SetDestination(hedef.position);</code><br><code>agent.speed = 3.5f;</code><br><code>agent.stoppingDistance = 1.5f;</code><br><code>agent.remainingDistance</code> — kalan mesafe"},
+    {type:"success",title:"✅ STATE MACHINE",text:"Patrol → oyuncuyu algıla → Chase → yaklaşınca → Attack → oyuncu uzaklaşınca → Patrol döngüsü. Enum ile state yönet."}
+  ],
+  codePreview:`using UnityEngine.AI;\n\npublic class EnemyAI : MonoBehaviour {\n    NavMeshAgent agent;\n    Transform oyuncu;\n    float algi = 10f, saldiri = 2f;\n    \n    enum State { Devriye, Takip, Saldiri }\n    State durum = State.Devriye;\n    \n    void Update() {\n        float mesafe = Vector3.Distance(\n            transform.position, oyuncu.position);\n        if (mesafe < saldiri)\n            durum = State.Saldiri;\n        else if (mesafe < algi)\n            durum = State.Takip;\n        else durum = State.Devriye;\n        \n        if (durum == State.Takip)\n            agent.SetDestination(oyuncu.position);\n    }\n}`,
+  task:"NavMeshAgent kullanan EnemyAI yaz. Enum State (Devriye/Takip/Saldiri). Oyuncu yaklaştığında takip et, çok yaklaşınca saldır, uzaklaşınca dur.",
+  starterCode:`using UnityEngine;\nusing UnityEngine.AI;\n\npublic class EnemyAI : MonoBehaviour\n{\n    private NavMeshAgent agent;\n    public Transform oyuncu;\n    public float algiMesafesi = 10f;\n    public float saldiriMesafesi = 2f;\n    \n    // State enum\n    \n    \n    void Awake()\n    {\n        agent = GetComponent<NavMeshAgent>();\n    }\n    \n    void Update()\n    {\n        // Mesafe hesapla ve state geçişlerini yönet\n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/NavMeshAgent/.test(c))&&(/enum\s+State/.test(c))&&(/SetDestination/.test(c))&&(/Vector3\.Distance/.test(c))&&(/Devriye|Patrol/.test(c))&&(/Saldiri|Attack/.test(c));
+    return{ok,errors:[!(/NavMeshAgent/.test(c))?"NavMeshAgent kullanılmamış — using UnityEngine.AI; ekle":null,!(/enum\s+State/.test(c))?"enum State tanımlanmamış":null,!(/SetDestination/.test(c))?"agent.SetDestination() eksik":null,!(/Vector3\.Distance/.test(c))?"Vector3.Distance() ile mesafe hesaplanmamış":null,!(/Devriye|Patrol/.test(c))?"Devriye state'i eksik":null,!(/Saldiri|Attack/.test(c))?"Saldiri state'i eksik":null].filter(Boolean)};
+  }
+},
+{
+  id:19, title:"Shader Graph & VFX", badge:"İleri Seviye", difficulty:"hard",
+  desc:"Shader Graph ile görsel materyaller, VFX Graph ile parçacık efektleri oluştur. Kodla görsel shader kontrolü öğren.",
+  concepts:[
+    {type:"info",title:"📌 MATERIAL PROPERTİES",text:"<code>renderer.material.SetFloat(\"_Speed\", 2f);</code><br><code>renderer.material.SetColor(\"_Color\", Color.red);</code><br>Shader Graph'ta Exposed Property oluşturursan bu şekilde kontrol edersin."},
+    {type:"purple",title:"✨ VFX GRAPH",text:"<code>using UnityEngine.VFX;</code><br><code>vfx.SetFloat(\"SpawnRate\", 100f);</code><br><code>vfx.Play(); vfx.Stop();</code>"},
+    {type:"success",title:"✅ DOTween ALTERNATİFİ",text:"Asset Store'daki DOTween ile shader değerlerini animate et: <code>DOTween.To(()=>mat.GetFloat(\"_V\"), x=>mat.SetFloat(\"_V\",x), 1f, 2f);</code>"}
+  ],
+  codePreview:`using UnityEngine;\n\npublic class ShaderControl : MonoBehaviour\n{\n    private Renderer rend;\n    private Material mat;\n    \n    void Start() {\n        rend = GetComponent<Renderer>();\n        mat = rend.material;\n    }\n    \n    void Update() {\n        float t = Mathf.PingPong(Time.time, 1f);\n        mat.SetFloat("_EmissionStrength", t * 3f);\n        mat.SetColor("_EmissionColor",\n            Color.Lerp(Color.blue, Color.red, t));\n    }\n}`,
+  task:"Renderer ve Material al. Update'te Mathf.PingPong ile rengi değiştir. SetColor ve SetFloat kullan. Mathf.Sin ile scale animasyonu ekle.",
+  starterCode:`using UnityEngine;\n\npublic class ShaderAnimator : MonoBehaviour\n{\n    private Renderer rend;\n    private Material mat;\n    \n    void Start()\n    {\n        // Renderer ve Material al\n        \n    }\n    \n    void Update()\n    {\n        // PingPong ile renk animasyonu\n        \n        \n        // Sin ile scale animasyonu\n        \n    }\n}`,
+  checkFn:(c)=>{
+    const ok=(/GetComponent\s*<\s*Renderer/.test(c))&&(/\.material/.test(c))&&(/SetColor|SetFloat/.test(c))&&(/Mathf\.(PingPong|Sin)/.test(c))&&(/Time\.time/.test(c));
+    return{ok,errors:[!(/GetComponent\s*<\s*Renderer/.test(c))?"GetComponent<Renderer>() eksik":null,!(/\.material/.test(c))?"renderer.material referansı eksik":null,!(/SetColor|SetFloat/.test(c))?"SetColor() veya SetFloat() kullanılmamış":null,!(/Mathf\.(PingPong|Sin)/.test(c))?"Mathf.PingPong veya Mathf.Sin kullanılmamış":null,!(/Time\.time/.test(c))?"Time.time kullanılmamış — animasyon için gerekli":null].filter(Boolean)};
+  }
+}
+];
+
+// ═══════════════════════════════════════════
+//  TAB CODES
+// ═══════════════════════════════════════════
+const TAB_CODES = [
+  null,
+  `using UnityEngine;\n\npublic class GameManager : MonoBehaviour\n{\n    public static GameManager Instance;\n    \n    public int Puan { get; private set; }\n    \n    void Awake() {\n        if (Instance == null) {\n            Instance = this;\n            DontDestroyOnLoad(gameObject);\n        } else Destroy(gameObject);\n    }\n    \n    public void PuanEkle(int m) {\n        Puan += m;\n        Debug.Log("Puan: " + Puan);\n    }\n}`,
+  `using UnityEngine;\nusing UnityEngine.AI;\n\npublic class EnemyAI : MonoBehaviour\n{\n    NavMeshAgent agent;\n    public Transform oyuncu;\n    public float algi = 10f, saldiri = 2f;\n    \n    enum State { Devriye, Takip, Saldiri }\n    State durum;\n    \n    void Awake() => agent = GetComponent<NavMeshAgent>();\n    \n    void Update() {\n        float d = Vector3.Distance(transform.position, oyuncu.position);\n        durum = d < saldiri ? State.Saldiri : d < algi ? State.Takip : State.Devriye;\n        if (durum == State.Takip) agent.SetDestination(oyuncu.position);\n        else agent.ResetPath();\n    }\n}`,
+  `using UnityEngine;\nusing UnityEngine.UI;\nusing TMPro;\n\npublic class UIController : MonoBehaviour\n{\n    public TextMeshProUGUI puanText;\n    public Slider canSlider;\n    public Button yenidenBtn;\n    \n    void Start() {\n        yenidenBtn.onClick.AddListener(YenidenBasla);\n    }\n    \n    public void PuanGuncelle(int p) => puanText.text = "PUAN: " + p;\n    public void CanGuncelle(float oran) => canSlider.value = oran;\n    void YenidenBasla() => Debug.Log("Yeniden!");\n}`
+];
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let currentLesson = 0;
+let currentTab = 0;
+let logCount = 0, errorCount = 0;
+let currentOTab = 'console';
+let isRunning = false, isAiLoading = false;
+let conversationHistory = [];
+let completedLessons = new Set(JSON.parse(localStorage.getItem('completedLessons') || '[]'));
+let notes = [];
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+function init() {
+  buildSidebar();
+  loadLesson(0);
+  updateLineNumbers();
+  const editor = document.getElementById('codeEditor');
+  editor.addEventListener('input', updateLineNumbers);
+  editor.addEventListener('keydown', handleTabKey);
+  editor.addEventListener('scroll', syncScroll);
+}
+
+function buildSidebar() {
+  const groups = [
+    { label:"// Temel C#", ids:[0,1,2,3,4] },
+    { label:"// Unity Temelleri", ids:[5,6,7,8,9] },
+    { label:"// İleri Seviye", ids:[10,11,12,13,14,15,16,17,18,19] }
+  ];
+  const list = document.getElementById('lessonList');
+  list.innerHTML = '';
+  groups.forEach(g => {
+    const grp = document.createElement('div');
+    grp.className = 'lesson-group';
+    grp.innerHTML = `<div class="lesson-group-title">${g.label}</div>`;
+    g.ids.forEach(id => {
+      const L = LESSONS[id];
+      const done = completedLessons.has(id);
+      const locked = id > 0 && !completedLessons.has(id - 1) && !completedLessons.has(id) && id !== 0;
+      const item = document.createElement('div');
+      item.className = `lesson-item${done?' done':''}${locked?' locked':''}`;
+      item.id = `lesson-item-${id}`;
+      item.innerHTML = `<span class="li-icon">${done?'✅':locked?'🔒':'📄'}</span><span class="li-title">${L.title}</span><span class="li-badge ${L.difficulty}">${L.difficulty==='easy'?'Kolay':L.difficulty==='medium'?'Orta':'Zor'}</span>`;
+      if (!locked) item.onclick = () => { loadLesson(id); if(window.innerWidth<680) toggleSidebar(); };
+      grp.appendChild(item);
+    });
+    list.appendChild(grp);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = Math.round((completedLessons.size / LESSONS.length) * 100);
+  document.getElementById('progressFill').style.width = Math.max(pct, 2) + '%';
+  document.getElementById('progressText').textContent = `${completedLessons.size}/${LESSONS.length}`;
+}
+
+// ═══════════════════════════════════════════
+//  LOAD LESSON
+// ═══════════════════════════════════════════
+function loadLesson(id) {
+  currentLesson = id;
+  const L = LESSONS[id];
+
+  document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+  const item = document.getElementById(`lesson-item-${id}`);
+  if (item) item.classList.add('active');
+
+  document.getElementById('lessonContent').innerHTML = `
+    <div class="lc-badge">${L.badge}</div>
+    <div class="lc-title">${L.title}</div>
+    <div class="lc-desc">${L.desc}</div>
+    ${L.concepts.map(c=>`
+      <div class="lc-concept ${c.type}">
+        <div class="lc-concept-title">${c.title}</div>
+        ${c.text}
+      </div>`).join('')}
+    <div class="lc-code-preview">${escHtml(L.codePreview)}</div>
+    <div class="task-box">
+      <div class="task-box-title">🎯 GÖREV</div>
+      <div style="white-space:pre-line;font-size:11px;line-height:1.8">${L.task}</div>
+    </div>`;
+
+  const editor = document.getElementById('codeEditor');
+  editor.value = L.starterCode;
+  TAB_CODES[0] = L.starterCode;
+  document.getElementById('editorFilename').textContent = '📄 ' + getFilename(id);
+  updateLineNumbers();
+  clearOutput();
+  addAiMsg('tip','💡 YENİ DERS',`<strong>${L.title}</strong> dersine hoş geldin! Görevi tamamla ve ▶ ÇALIŞTIR'a bas.`);
+}
+
+function getFilename(id) {
+  const names = ['PlayerController.cs','Inventory.cs','Weapon.cs','GameLogic.cs','OOPDemo.cs','LifecycleDemo.cs','PlayerMovement.cs','InputController.cs','PhysicsPlayer.cs','CollisionHandler.cs','CoroutineDemo.cs','OOPDemo.cs','ScriptableDemo.cs','EventSystem.cs','BulletPool.cs','GameManager.cs','UIManager.cs','SaveSystem.cs','EnemyAI.cs','ShaderAnimator.cs'];
+  return names[id] || 'Script.cs';
+}
+
+// ═══════════════════════════════════════════
+//  EDITOR
+// ═══════════════════════════════════════════
+function syncScroll() {
+  document.getElementById('lineNumbers').scrollTop = document.getElementById('codeEditor').scrollTop;
+}
+
+function handleTabKey(e) {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const s = this.selectionStart, en = this.selectionEnd;
+    this.value = this.value.substring(0,s)+'    '+this.value.substring(en);
+    this.selectionStart = this.selectionEnd = s+4;
+    updateLineNumbers();
+  }
+}
+
+function updateLineNumbers() {
+  const lines = document.getElementById('codeEditor').value.split('\n').length;
+  document.getElementById('lineNumbers').innerHTML = Array.from({length:lines},(_,i)=>`<span>${i+1}</span>`).join('');
+}
+
+function switchTab(idx) {
+  TAB_CODES[currentTab] = document.getElementById('codeEditor').value;
+  currentTab = idx;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.getElementById('codeEditor').value = TAB_CODES[idx] || '// Bu dosya boş\n';
+  updateLineNumbers();
+}
+
+// ═══════════════════════════════════════════
+//  RUN CODE
+// ═══════════════════════════════════════════
+async function runCode() {
+  if (isRunning) return;
+  isRunning = true;
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true; btn.textContent = '⏳...';
+  const code = document.getElementById('codeEditor').value;
+  clearOutput(); switchOTab('console');
+  addOutputLine('info','▶','Derleniyor... (Unity Web Simülatörü)');
+  const L = LESSONS[currentLesson];
+
+  await sleep(500);
+  const syntaxErrors = checkSyntax(code);
+  if (syntaxErrors.length > 0) {
+    syntaxErrors.forEach(e => { addOutputLine('error','✖',e.msg); incrementErrors(); });
+    switchOTab('errors');
+    await explainErrors(syntaxErrors, code);
+    finishRun(); return;
+  }
+
+  addOutputLine('success','✔','Derleme başarılı.');
+  await sleep(200);
+  simulateDebugLogs(code);
+  await sleep(300);
+
+  const result = L.checkFn(code);
+  if (result.ok) {
+    addOutputLine('success','🎉','Tüm görevler tamamlandı!');
+    addAiMsg('success-msg','🎉 BAŞARILI',`Harika! <strong>${L.title}</strong> tamamlandı. Bir sonraki derse geçebilirsin!`);
+    completedLessons.add(currentLesson);
+    localStorage.setItem('completedLessons', JSON.stringify([...completedLessons]));
+    buildSidebar();
+    await sleep(600);
+    document.getElementById('successMsg').textContent = `"${L.title}" dersini başarıyla bitirdin!`;
+    document.getElementById('successOverlay').classList.add('show');
+  } else {
+    result.errors.forEach(e => { addOutputLine('error','✖',e); incrementErrors(); });
+    switchOTab('errors');
+    await explainGoalErrors(result.errors, code, L);
+  }
+  finishRun();
+}
+
+function finishRun() {
+  isRunning = false;
+  const btn = document.getElementById('runBtn');
+  btn.disabled = false; btn.textContent = '▶ ÇALIŞTIR';
+}
+
+function checkSyntax(code) {
+  const errors = [];
+  const opens = (code.match(/{/g)||[]).length;
+  const closes = (code.match(/}/g)||[]).length;
+  if (opens !== closes) errors.push({msg:`CS1002: Süslü parantez dengesi bozuk — ${opens} açık { fakat ${closes} kapalı } var.`});
+  const po = (code.match(/\(/g)||[]).length;
+  const pc = (code.match(/\)/g)||[]).length;
+  if (po !== pc) errors.push({msg:`CS1026: Parantez dengesi bozuk — ${po} açık ( fakat ${pc} kapalı ).`});
+  const badFloat = /=\s*\d+\.\d+[^f\s;),]/.test(code);
+  if (badFloat) errors.push({msg:`CS0664: Float sayi yazarken sonuna 'f' ekle. Örnek: 5.5f`});
+  return errors;
+}
+
+function simulateDebugLogs(code) {
+  const pattern = /Debug\.Log\s*\(\s*(.*?)\s*\)\s*;/g;
+  let m;
+  while ((m = pattern.exec(code)) !== null) {
+    let val = m[1].replace(/["']/g,'').replace(/\+\s*\w+/g,' [değer]').replace(/\w+\s*\+/g,'[değer] ');
+    addOutputLine('log','📋',`[Console] ${val.substring(0,80)}`);
+    incrementLogs();
+  }
+}
+
+async function explainErrors(errors, code) {
+  const prompt = `Unity C# öğretmeni olarak, öğrencinin kodunda şu derleme hatası var:\n${errors.map(e=>'- '+e.msg).join('\n')}\n\nKod:\n${code.substring(0,800)}\n\nTürkçe olarak: 1) Hatayı basit açıkla 2) Düzeltme göster. 100 kelime max. Markdown kullanma.`;
+  await callAndShowAI('error-explain','🔴 HATA ANALİZİ',prompt);
+}
+
+async function explainGoalErrors(errors, code, L) {
+  const prompt = `Unity C# öğretmeni olarak, öğrenci şu görevi yapıyor: "${L.task}"\n\nEksikler:\n${errors.join('\n')}\n\nKod:\n${code.substring(0,800)}\n\nTürkçe, dostane, somut düzeltme önerileri ver. 150 kelime max. Markdown kullanma.`;
+  await callAndShowAI('error-explain','📋 GÖREV EKSİKLERİ',prompt);
+}
+
+async function requestHint() {
+  const L = LESSONS[currentLesson];
+  const code = document.getElementById('codeEditor').value;
+  const prompt = `Unity C# öğretmeni olarak, görev: "${L.task}"\nMevcut kod:\n${code.substring(0,600)}\n\nCevabı doğrudan verme. 2-3 yönlendirici ipucu ver. Türkçe, 60 kelime max.`;
+  await callAndShowAI('tip','💡 İPUCU',prompt);
+}
+
+async function sendAiMessage() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg || isAiLoading) return;
+  input.value = '';
+  const L = LESSONS[currentLesson];
+  const code = document.getElementById('codeEditor').value;
+  addAiMsg('system','👤 SEN', escHtml(msg));
+  conversationHistory.push({role:'user',content:msg});
+  const sys = `Sen bir Unity C# öğretmenisin. Öğrenci "${L.title}" dersinde. Kod:\n\`\`\`\n${code.substring(0,600)}\n\`\`\`\nTürkçe, kısa, net. 120 kelime max. Markdown kullanma.`;
+  showAiLoading();
+  try {
+    const resp = await callBackend(sys, [...conversationHistory.slice(-4)]);
+    hideAiLoading();
+    conversationHistory.push({role:'assistant',content:resp});
+    addAiMsg('tip','🤖 UNITY AI', escHtml(resp));
+  } catch(e) {
+    hideAiLoading();
+    addAiMsg('tip','🤖 UNITY AI','Şu an yanıt veremiyorum, biraz sonra tekrar dene.');
+  }
+}
+
+async function callAndShowAI(type, label, prompt) {
+  showAiLoading();
+  try {
+    const resp = await callBackend('Sen bir Unity C# öğretmenisin. Türkçe, kısa, net.', [{role:'user',content:prompt}]);
+    hideAiLoading();
+    addAiMsg(type, label, escHtml(resp));
+    notes.push({label, text:resp});
+  } catch(e) {
+    hideAiLoading();
+    addAiMsg(type, label, 'AI yanıtı alınamadı.');
+  }
+}
+
+async function callBackend(system, messages) {
+  const response = await fetch('/api/claude', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({system, messages})
+  });
+  if (!response.ok) throw new Error('API error');
+  const data = await response.json();
+  if (data.error) throw new Error(data.error);
+  return data.result;
+}
+
+// ═══════════════════════════════════════════
+//  OUTPUT
+// ═══════════════════════════════════════════
+function clearOutput() {
+  document.getElementById('outputConsole').innerHTML='';
+  logCount=0; errorCount=0;
+  document.getElementById('logCount').textContent='0';
+  document.getElementById('logCount').className='count green';
+  document.getElementById('errorCount').textContent='0';
+}
+
+function addOutputLine(type,icon,text) {
+  const con = document.getElementById('outputConsole');
+  const div = document.createElement('div');
+  div.className=`output-line ol-${type}`;
+  div.innerHTML=`<span class="ol-icon">${icon}</span><span class="ol-text">${escHtml(text)}</span>`;
+  con.appendChild(div); con.scrollTop=con.scrollHeight;
+}
+
+function incrementLogs(){logCount++;document.getElementById('logCount').textContent=logCount;}
+function incrementErrors(){errorCount++;const el=document.getElementById('errorCount');el.textContent=errorCount;el.className='count';}
+
+function switchOTab(tab) {
+  currentOTab=tab;
+  ['console','errors','notes'].forEach((n,i)=>{
+    document.querySelectorAll('.otab')[i].classList.toggle('active',n===tab);
+  });
+  if (tab==='notes') {
+    const con = document.getElementById('outputConsole');
+    con.innerHTML = notes.length ? notes.map(n=>`<div class="output-line ol-info"><span class="ol-icon">📌</span><span class="ol-text"><strong>${n.label}</strong><br>${escHtml(n.text)}</span></div>`).join('') : '<div class="output-line ol-muted"><span class="ol-icon">📭</span><span class="ol-text">Henüz not yok. Kod çalıştırınca AI açıklamaları burada birikir.</span></div>';
+  }
+}
+
+// ═══════════════════════════════════════════
+//  AI PANEL
+// ═══════════════════════════════════════════
+function addAiMsg(type,label,text) {
+  const msgs = document.getElementById('aiMessages');
+  const div = document.createElement('div');
+  div.className=`ai-msg ${type}`;
+  div.innerHTML=`<div class="ai-msg-label">${label}</div>${text}`;
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showAiLoading() {
+  isAiLoading=true; document.getElementById('aiSendBtn').disabled=true;
+  const msgs=document.getElementById('aiMessages');
+  const div=document.createElement('div');
+  div.className='ai-loading'; div.id='aiLoadingEl';
+  div.innerHTML=`<span>Analiz ediliyor</span><span class="dots"><span>.</span><span>.</span><span>.</span></span>`;
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+
+function hideAiLoading() {
+  isAiLoading=false; document.getElementById('aiSendBtn').disabled=false;
+  const el=document.getElementById('aiLoadingEl'); if(el)el.remove();
+}
+
+function aiInputKey(e) {
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAiMessage();}
+}
+
+// ═══════════════════════════════════════════
+//  NEXT LESSON
+// ═══════════════════════════════════════════
+function nextLesson() {
+  document.getElementById('successOverlay').classList.remove('show');
+  const next = currentLesson + 1;
+  if (next < LESSONS.length) loadLesson(next);
+  else showNotif('Tüm dersler tamamlandı! 🎉','success');
+}
+
+// ═══════════════════════════════════════════
+//  MOBILE SIDEBAR
+// ═══════════════════════════════════════════
+function toggleSidebar() {
+  const panel=document.getElementById('lessonPanel');
+  const overlay=document.getElementById('sidebarOverlay');
+  panel.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+// ═══════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function showNotif(msg,type='info'){const n=document.getElementById('notif');n.textContent=msg;n.className=`notif ${type}`;n.style.display='block';setTimeout(()=>n.style.display='none',3500);}
+
+init();
+</script>
+</body>
+</html>
